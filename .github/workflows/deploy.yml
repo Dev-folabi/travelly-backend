@@ -1,0 +1,58 @@
+name: Deploy Backend
+
+# Trigger: push to main branch
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1️⃣ Checkout code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2️⃣ Login to GHCR
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GHCR_PAT }}
+
+      # 3️⃣ Build Docker image
+      - name: Build Docker image
+        run: |
+          docker build -t ghcr.io/nesterlify1/nesterlify-backend:latest .
+
+      # 4️⃣ Push image to GHCR
+      - name: Push Docker image
+        run: |
+          docker push ghcr.io/nesterlify1/nesterlify-backend:latest
+
+      # 5️⃣ SSH into server and deploy
+      - name: Deploy to DigitalOcean
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.DO_HOST }}
+          username: ${{ secrets.DO_USER }}
+          key: ${{ secrets.DO_SSH_KEY }}
+          script: |
+            # Pull latest image
+            docker pull ghcr.io/nesterlify1/nesterlify-backend:latest
+
+            # Stop old container
+            docker stop nesterlify_api || true
+            docker rm nesterlify_api || true
+
+            # Start new container
+            docker run -d \
+              --name nesterlify_api \
+              --env-file /home/deploy/.env.prod \
+              -p 127.0.0.1:8081:8081 \
+              ghcr.io/nesterlify1/nesterlify-backend:latest
+
+            echo "Deployment complete!"
