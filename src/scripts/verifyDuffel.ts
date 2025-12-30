@@ -38,6 +38,7 @@ async function verifyDuffel() {
     console.log("Number of hotels found:", result.data.results.length);
   } catch (error: any) {
     console.log("❌ Duffel Search Failed!");
+    console.log("Error:", error);
     console.log("Error Message:", error.message);
     console.log("Error Stack:", error.stack);
     console.log("Duffel Errors:", JSON.stringify(error.errors, null, 2));

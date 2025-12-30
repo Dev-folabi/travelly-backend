@@ -12,8 +12,8 @@ async function testRawDuffel() {
     data: {
       rooms: 1,
       guests: [{ type: "adult" }],
-      check_in_date: "2025-12-27",
-      check_out_date: "2025-12-28",
+      check_in_date: "2025-12-28",
+      check_out_date: "2025-12-29",
       location: {
         radius: 5,
         geographic_coordinates: {

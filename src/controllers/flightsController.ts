@@ -9,7 +9,7 @@ import { paginateResults } from "../function";
 import { MARKUP_PERCENT } from "../constant";
 import logger from "../utils/logger";
 
-// Travel class mapping
+// Travel class mappings
 const travelClassMap: Record<string, string> = {
   economy: "ECONOMY",
   business: "BUSINESS",

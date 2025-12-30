@@ -1,25 +1,25 @@
-ARG NODE_VERSION=20.13.1
+# Stage 1: Build
+FROM node:20-alpine AS builder
 
-# Use node image for base image for all stages.
-FROM node:${NODE_VERSION}-alpine as base
-
-# Set working directory inside the container
 WORKDIR /app
 
-# Copy package.json and package-lock.json
 COPY package*.json ./
-
-# Install dependencies
 RUN npm install
 
-# Copy the entire project
 COPY . .
-
-# Build the TypeScript code
 RUN npm run build
 
-# Expose the port your app runs on
+# Stage 2: Production
+FROM node:20-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci --only=production
+
+COPY --from=builder /app/dist ./dist
+
 EXPOSE 8081
 
-# Start the app
 CMD ["npm", "start"]
+
