@@ -26,12 +26,12 @@ jobs:
       # 3️⃣ Build Docker image
       - name: Build Docker image
         run: |
-          docker build -t ghcr.io/nesterlify1/nesterlify-backend:latest .
+          docker build -t ghcr.io/NESTERLIFY1/Nesterlify-Backend:latest .
 
       # 4️⃣ Push image to GHCR
       - name: Push Docker image
         run: |
-          docker push ghcr.io/nesterlify1/nesterlify-backend:latest
+          docker push ghcr.io/NESTERLIFY1/Nesterlify-Backend:latest
 
       # 5️⃣ SSH into server and deploy
       - name: Deploy to DigitalOcean
