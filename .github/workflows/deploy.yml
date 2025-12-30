@@ -55,4 +55,4 @@ jobs:
               -p 127.0.0.1:8081:8081 \
               ghcr.io/nesterlify1/nesterlify-backend:latest
 
-            echo "Deployment complete!"
+            echo "Deployment completed!"
