@@ -16,29 +16,29 @@ const app: Express = express();
 
 // Environmental variables
 const port = process.env.PORT || 8081;
-const allowedOrigins = [
-  "https://www.nesterlify.com",
-  "https://frontend-navy-gamma-33.vercel.app",
-  "https://nesterlify.com",
-  "https://nesterlify-frontend.vercel.app",
-  "https://nesterlify-frontend2.vercel.app",
-  "http://localhost:5173",
-];
+// const allowedOrigins = [
+//   "https://www.nesterlify.com",
+//   "https://frontend-navy-gamma-33.vercel.app",
+//   "https://nesterlify.com",
+//   "https://nesterlify-frontend.vercel.app",
+//   "https://nesterlify-frontend2.vercel.app",
+//   "http://localhost:5173",
+// ];
 
 // Middleware
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
-        callback(null, true);
-      } else {
-        console.error(`Blocked by CORS: ${origin}`);
-        callback(null, false);
-      }
-    },
-    credentials: true,
-  })
-);
+// app.use(
+//   cors({
+//     origin: (origin, callback) => {
+//       if (!origin || allowedOrigins.includes(origin)) {
+//         callback(null, true);
+//       } else {
+//         console.error(`Blocked by CORS: ${origin}`);
+//         callback(null, false);
+//       }
+//     },
+//     credentials: true,
+//   })
+// );
 
 // bot-blocking middleware
 app.use(blockBots);
