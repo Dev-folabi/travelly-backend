@@ -26,19 +26,7 @@ const port = process.env.PORT || 8081;
 // ];
 
 // Middleware
-// app.use(
-//   cors({
-//     origin: (origin, callback) => {
-//       if (!origin || allowedOrigins.includes(origin)) {
-//         callback(null, true);
-//       } else {
-//         console.error(`Blocked by CORS: ${origin}`);
-//         callback(null, false);
-//       }
-//     },
-//     credentials: true,
-//   })
-// );
+app.use(cors());
 
 // bot-blocking middleware
 app.use(blockBots);
