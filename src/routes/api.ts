@@ -19,7 +19,7 @@ router.use("/users", userRoutes);
 router.use("/cars", carRoutes);
 router.use("/hotels", hotelRoutes);
 router.use("/flights", flightRoutes);
-router.use("/binance", binanceRoutes);
+// router.use("/binance", binanceRoutes);
 router.use("/gatepay", gatepayRoutes);
 router.use("/vacation", vacationRoutes);
 router.use("/newsletter", newsletterRoutes);
