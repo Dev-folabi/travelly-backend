@@ -36,7 +36,7 @@ export const getNowPaymentCurrencies = async (
       code: currency.code,
       name: currency.name,
       enable: currency.enable,
-      logo_url: currency.logo_url,
+      logo_url: `https://nowpayments.io${currency.logo_url}`,
       ticker: currency.ticker,
       network: currency.network,
     }));
