@@ -1,7 +1,7 @@
 {
-  "name": "nesterlify_api",
+  "name": "Travelly_api",
   "version": "1.0.0",
-  "description": "Nesterlify API - Express + TypeScript",
+  "description": "Travelly API - Express + TypeScript",
   "main": "dist/index.js",
   "scripts": {
     "start": "node dist/index.js",
@@ -61,6 +61,6 @@
     "api",
     "backend"
   ],
-  "author": "Nesterlify",
+  "author": "Travelly",
   "license": "ISC"
 }

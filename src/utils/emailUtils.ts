@@ -138,10 +138,10 @@ export const sendPaymentSuccessEmail = async ({
         
         ${bookingDetails}
         
-        <p>Thank you for choosing Nesterlify for your travel needs.</p>
+        <p>Thank you for choosing Travelly for your travel needs.</p>
         
         <div style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px; font-size: 12px; color: #777;">
-          <p>Best regards,<br>The Nesterlify Team</p>
+          <p>Best regards,<br>The Travelly Team</p>
         </div>
       </div>
     `;
@@ -165,7 +165,7 @@ export const sendPaymentSuccessEmail = async ({
   } catch (error) {
     logger.error(
       `Error sending payment success email for order ${orderId}:`,
-      error
+      error,
     );
     // Don't throw error to prevent blocking the main flow, just log it
   }

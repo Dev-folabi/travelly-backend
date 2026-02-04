@@ -16,17 +16,15 @@ const app: Express = express();
 
 // Environmental variables
 const port = process.env.PORT || 8081;
-// const allowedOrigins = [
-//   "https://www.nesterlify.com",
-//   "https://frontend-navy-gamma-33.vercel.app",
-//   "https://nesterlify.com",
-//   "https://nesterlify-frontend.vercel.app",
-//   "https://nesterlify-frontend2.vercel.app",
-//   "http://localhost:5173",
-// ];
+const allowedOrigins = [
+  "https://www.travelly.com",
+  "https://travelly.com",
+  "https://travelly-frontend.vercel.app",
+  "http://localhost:5173",
+];
 
 // Middleware
-app.use(cors());
+app.use(cors({ origin: allowedOrigins }));
 
 // bot-blocking middleware
 app.use(blockBots);
@@ -41,14 +39,14 @@ app.use(
     verify: (req: Request, res: Response, buf: Buffer) => {
       req.rawBody = buf.toString();
     },
-  })
+  }),
 );
 app.use(morgan("combined"));
 app.use(requestLogger);
 
 // Routes
 app.get("/", (req: Request, res: Response) => {
-  res.send({ message: "NESTERLIFY API" });
+  res.send({ message: "Travelly API" });
 });
 
 app.use("/api/v1", api);
@@ -64,9 +62,6 @@ app.use((err: any, req: Request, res: Response, next: NextFunction) => {
   res.status(statusCode).json({ success: false, message, data: [] });
 });
 
-// app.listen(port, () => {
-//   console.log(`⚡️[server]: Server is running at http://localhost:${port}`);
-// });
 // Database Connection
 connectDB()
   .then(() => {

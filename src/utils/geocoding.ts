@@ -40,9 +40,9 @@ export const getGeocode = async (location: string): Promise<GeocodeResult> => {
           addressdetails: 1,
         },
         headers: {
-          "User-Agent": "Nesterlify-Backend/1.0 (contact@nesterlify.com)",
+          "User-Agent": "Travelly-Backend/1.0 (contact@Travelly.com)",
         },
-      }
+      },
     );
 
     if (!response.data || response.data.length === 0) {
@@ -74,13 +74,13 @@ export const getGeocode = async (location: string): Promise<GeocodeResult> => {
  * }
  */
 export const getGeocodeString = async (
-  location: string
+  location: string,
 ): Promise<GeocodeResultString | null> => {
   try {
     const url = `${process.env.NOMINATIM_BASE_URL}/search?q=${encodeURIComponent(location)}&format=json`;
     const response = await axios.get(url, {
       headers: {
-        "User-Agent": "Nesterlify-Backend/1.0 (contact@nesterlify.com)",
+        "User-Agent": "Travelly-Backend/1.0 (contact@Travelly.com)",
       },
     });
 

@@ -30,7 +30,7 @@ if (!BINANCE_API_KEY || !BINANCE_SECRET_KEY || !BINANCE_BASE_URL) {
 
 //  Utility Function: Generate Signature
 const generateSignature = (
-  payload: object
+  payload: object,
 ): { signature: string; timestamp: string; nonce: string } => {
   const timestamp = Date.now().toString();
   const nonce = crypto.randomBytes(16).toString("hex");
@@ -50,13 +50,13 @@ const generateSignature = (
 export const createOrder = async (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
   try {
     const bookingResult = await processCommonBooking(
       req as customRequest,
       res,
-      "Binance Pay"
+      "Binance Pay",
     );
 
     if (!bookingResult.success) {
@@ -104,7 +104,7 @@ export const createOrder = async (
           "BinancePay-Signature": signature,
         },
         timeout: 60000,
-      }
+      },
     );
     logger.info("Binance API Response:", JSON.stringify(response.data));
     await Promise.all([
@@ -121,7 +121,7 @@ export const createOrder = async (
     ${response.data.status === "SUCCESS" ? "Thank you for choosing our service." : "Please try again or contact support."}
 
     Best regards,
-    The Nesterlify Team`,
+    The Travelly Team`,
       }),
       Notification.create({
         userId: user?._id,
@@ -148,7 +148,7 @@ export const createOrder = async (
         `Binance API Error Response: ${JSON.stringify({
           status: error.response.status,
           data: error.response.data,
-        })}`
+        })}`,
       );
     } else {
       logger.error(`Binance API Error: ${error.message || error}`);
@@ -161,7 +161,7 @@ export const createOrder = async (
 export const binanceWebhook = async (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
   try {
     //  Verify Binance Signature
@@ -205,7 +205,7 @@ export const binanceWebhook = async (
     }
 
     logger.info(
-      ` Webhook received for booking ID: ${orderId} - Status: ${bizStatus}`
+      ` Webhook received for booking ID: ${orderId} - Status: ${bizStatus}`,
     );
 
     // Prevent Duplicate Processing
@@ -275,7 +275,7 @@ export const binanceWebhook = async (
 export const checkPaymentStatus = async (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
   try {
     const { orderId } = req.query as unknown as PaymentStatusRequest;
@@ -301,7 +301,7 @@ export const checkPaymentStatus = async (
           "BinancePay-Signature": signature,
         },
         timeout: 20000,
-      }
+      },
     );
 
     if (response.data.status === "SUCCESS") {

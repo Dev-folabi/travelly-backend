@@ -1,106 +1,109 @@
-# 🌍 Nesterlify Backend
+# 🌍 Travelly Backend: Enterprise-Grade Travel & Crypto Booking Engine
 
-**Nesterlify** is a crypto-powered booking system designed for managing travel services such as flights, car rentals, and vacation packages. It supports seamless cryptocurrency payments via **Binance Pay**, **GatePay**, and **NowPayments**, with integrated real-time notifications through **Brevo**.
+[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 
----
-
-## 🚀 Features
-
-* **Service Booking Support**: Manage bookings for flights, cars, and vacation packages.
-* **Crypto Payments Only**: Integrated with Binance Pay, GatePay, and NowPayments.
-* **Brevo Notification Integration**: Real-time email notifications for bookings and payment status.
-* **Payment Verification**: Handles crypto payment callbacks and booking updates.
-* **MongoDB + Mongoose**: Schema-driven NoSQL data modeling.
+**Travelly** is a high-performance, crypto-native booking platform backend. It orchestrates complex travel logistics—flights, car rentals, and vacation packages—by integrating industry-standard APIs with modern decentralized payment gateways.
 
 ---
 
-## 🧱 Tech Stack
+## 🚀 Feature Spotlight
 
-| Component      | Technology                        |
-| -------------- | --------------------------------- |
-| Language       | Node.js, TypeScript               |
-| Framework      | Express.js                        |
-| Database       | MongoDB with Mongoose             |
-| Payments       | Binance Pay, GatePay, NowPayments |
-| Notifications  | Brevo (Email API)                 |
-| Authentication | JWT (JSON Web Tokens)             |
-| Environment    | dotenv                            |
-| Deployment     | Docker                            |
+### ✈️ Advanced Flight Management
 
----
+- **Multi-City Discovery**: Support for complex itineraries including one-way, round-trip, and multi-city search legs.
+- **Real-Time Global Search**: Integrated with **Amadeus** for live location discovery (Airports/Cities) and flight offers.
+- **Intelligent Pricing**: Automated 5% markup orchestration and real-time pricing confirmation before booking.
+- **Granular Filtering**: Search by carrier codes, stop counts (direct/stops), price ranges, and cabin classes (Economy to First).
+- **Flight Pulse**: Integrated flight status tracking for real-time schedule updates.
 
-## 🧭 Booking Flow Overview
+### 🚗 Car & Transfer Logistics
 
-1. **User Initiates Booking** for a service (flight, car, vacation).
-2. **User Chooses Payment Method** (Binance Pay, GatePay, or NowPayments).
-3. **Payment is Initialized** via selected crypto gateway.
-4. **Webhook Receives Confirmation** from payment provider.
-5. **Booking Status is Updated** and **Brevo** sends confirmation email.
+- **Geo-Aware Search**: Automated coordinate retrieval for airports to provide precise transfer options.
+- **Vehicle Intelligence**: Filter by vehicle category and detailed cancellation policies.
+- **Transparent Quoting**: Real-time quoted amounts with integrated platform markups.
 
----
+### 🔐 Ironclad Auth & User Control
 
-## 🔐 Payment Gateway Integration
+- **Atomic Registration**: Secure signup flow with **OTP email verification** and time-sensitive activation codes.
+- **Flexible Identity**: Unified sign-in supporting both unique usernames and verified email addresses.
+- **Secure Recovery**: Multi-step password reset with OTP verification and atomic database transactions for record safety.
+- **Data Privacy**: Intelligent response sanitization using Lodash to protect sensitive user credentials.
 
-### Binance Pay
+### 📈 Platform Resilience & Engagement
 
-* REST API-based payment initiation
-* Handles payment status updates via webhook
-
-### GatePay
-
-* Easy crypto invoice creation and callback handling
-* Includes order tracking
-
-### NowPayments
-
-* Supports a wide range of cryptocurrencies
-* Webhook support for confirming payment status
+- **Bot Defense Architecture**: Custom middleware layer specifically designed to identify and block automated scraping.
+- **Traffic Orchestration**: Distributed rate limiting to maintain 99.9% availability during traffic spikes.
+- **Engagement Engine**: Native newsletter subscription management and internal system notification center.
+- **Automated Outreach**: Transactional email automation via **Brevo** for welcomes, activations, and resets.
 
 ---
 
-## 🧪 Testing
+## 🏗️ Technical Architecture
 
-* Use tools like **ngrok** to expose local webhook endpoints for testing.
-* Simulate crypto payments using sandbox/test modes ( for supported provider).
+The system is built on a modular **Express + TypeScript** foundation, emphasizing type safety, scalability, and maintainability.
+
+- **Clean Architecture**: Separation of concerns across Controllers, Services, Middlewares, and Models.
+- **Schema-Driven Modeling**: Mongoose-backed data layer with strict validation and relational modeling.
+- **Background Orchestration**: Native cron-job scheduling for automated status checks and system maintenance.
+- **Observability**: Centralized logging via Winston and request tracing with Morgan.
 
 ---
 
-## 🐳 Docker (Optional)
+## 🛠️ Tech Stack
 
-```dockerfile
-# Dockerfile
-FROM node:18
+| Domain            | Technology                        |
+| :---------------- | :-------------------------------- |
+| **Runtime**       | Node.js (LTS), TypeScript         |
+| **Web Framework** | Express.js                        |
+| **Database**      | MongoDB + Mongoose                |
+| **Payments**      | Binance Pay, GatePay, NowPayments |
+| **External APIs** | Duffel, Amadeus, Brevo            |
+| **Security**      | JWT, BcryptJS, Express-Rate-Limit |
+| **DevOps**        | Docker, Docker Compose            |
 
-WORKDIR /app
+---
 
-COPY package*.json ./
-RUN npm install
+## ⚙️ Quick Start
 
-COPY . .
+### Prerequisites
 
-RUN npm run build
+- Node.js v18+
+- MongoDB instance
+- Docker (Optional)
 
-EXPOSE 5000
-CMD ["npm", "start"]
-```
+### Installation
 
-Build and run:
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/Dev-folabi/travelly-backend.git
+   cd travelly-backend
+   ```
+2. **Setup environment**
+   ```bash
+   cp .env.example .env
+   # Fill in your API keys (Duffel, Amadeus, Binance, etc.)
+   ```
+3. **Install & Run**
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+### Running with Docker
 
 ```bash
-docker build -t nesterlify-backend .
-docker run -p 5000:5000 nesterlify-backend
+docker-compose up --build
 ```
 
-
 ---
 
-## 🤝 Ownership & Licensing
+## 🤝 Contact & Development
 
-This is a **client-owned project** and is **not open source**. All rights belong to the original client. No license is included.
+**Yusuf Afolabi** – Backend Engineer  
+_Specializing in scalable Node.js architectures and FinTech integrations._
 
----
-
-## 👨‍💻 Developer
-
-**Yusuf Afolabi** – Backend Engineer
-[GitHub](https://github.com/Dev-folabi)
+[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Dev-folabi)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/yusufafolabi)

@@ -1,8 +1,7 @@
-
 services:
   api:
-    image: nesterlify_api
-    container_name: nesterlify_api
+    image: Travelly_api
+    container_name: Travelly_api
     ports:
       - "8081:8081"
     env_file:

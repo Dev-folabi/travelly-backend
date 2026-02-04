@@ -12,7 +12,7 @@ import { generateToken } from "../middleware/verify";
 export const signup = async (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
   try {
     const { username, firstName, lastName, email, password, confirmPassword } =
@@ -56,14 +56,14 @@ export const signup = async (
       subject: "Account Activation Code",
       message: `Dear ${firstName},
 
-  Thank you for registering with Nesterlify. To complete your registration, please use the following activation code:
+  Thank you for registering with Travelly. To complete your registration, please use the following activation code:
 
   Activation Code: ${activationCode}
 
   Please note that this code will expire in 15 minutes. If you did not initiate this request, please disregard this email.
 
   Best regards,
-  The Nesterlify Team`,
+  The Travelly Team`,
     });
 
     res.status(200).json({
@@ -79,7 +79,7 @@ export const signup = async (
 export const activate = async (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
   try {
     const { activationCode } = req.body;
@@ -94,7 +94,7 @@ export const activate = async (
     }
 
     const newUser = await User.create(
-      omit(userPending.toObject(), ["_id", "activationCode", "expirationTime"])
+      omit(userPending.toObject(), ["_id", "activationCode", "expirationTime"]),
     );
     await Activation.deleteOne({ activationCode });
 
@@ -102,15 +102,15 @@ export const activate = async (
 
     await sendMail({
       email: newUser.email,
-      subject: "Welcome to Nesterlify!",
+      subject: "Welcome to Travelly!",
       message: `Dear ${newUser.firstName},
 
-    Welcome to Nesterlify! Your account has been successfully activated.
+    Welcome to Travelly! Your account has been successfully activated.
 
     We are excited to have you on board. If you have any questions or need assistance, feel free to reach out to our support team.
 
     Best regards,
-    The Nesterlify Team`,
+    The Travelly Team`,
     });
 
     res.status(200).json({
@@ -128,7 +128,7 @@ export const activate = async (
 export const resendOTP = async (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
   try {
     const { email } = req.body;
@@ -155,7 +155,7 @@ export const resendOTP = async (
   This code will expire in 15 minutes. If you did not request this code, please ignore this email.
 
   Best regards,
-  The Nesterlify Team`,
+  The Travelly Team`,
     });
 
     res
@@ -170,7 +170,7 @@ export const resendOTP = async (
 export const signin = async (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
   try {
     const { emailOrUsername, password } = req.body;
@@ -208,7 +208,7 @@ export const signin = async (
 export const requestPasswordReset = async (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
   try {
     const { email } = req.body;
@@ -222,7 +222,7 @@ export const requestPasswordReset = async (
     await PasswordReset.updateOne(
       { email },
       { otpCode, expirationTime },
-      { upsert: true }
+      { upsert: true },
     );
 
     await sendMail({
@@ -237,7 +237,7 @@ export const requestPasswordReset = async (
     This code will expire in 15 minutes. If you did not request a password reset, please ignore this email.
 
     Best regards,
-    The Nesterlify Team`,
+    The Travelly Team`,
     });
 
     res
@@ -252,7 +252,7 @@ export const requestPasswordReset = async (
 export const verifyOTP = async (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
   try {
     const { otpCode } = req.params;
@@ -279,7 +279,7 @@ export const verifyOTP = async (
 export const verifyPasswordOTP = async (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
   try {
     const { otpCode, newPassword, confirmNewPassword } = req.body;
@@ -331,7 +331,7 @@ export const verifyPasswordOTP = async (
     If you did not request this change, please contact our support team immediately.
 
     Best regards,
-    The Nesterlify Team`,
+    The Travelly Team`,
       }),
       Notification.create({
         userId: user._id,

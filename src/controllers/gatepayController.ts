@@ -38,13 +38,13 @@ import { generateNonce, generateSignature } from "../service/gatepayService";
 export const createGatePayOrder = async (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
   try {
     const bookingResult = await processCommonBooking(
       req as customRequest,
       res,
-      "Gate Pay"
+      "Gate Pay",
     );
 
     if (!bookingResult.success) {
@@ -94,7 +94,7 @@ export const createGatePayOrder = async (
           "X-GatePay-Signature": signature,
         },
         timeout: 20000,
-      }
+      },
     );
 
     await Promise.all([
@@ -111,7 +111,7 @@ export const createGatePayOrder = async (
         ${response.data.status === "SUCCESS" ? "Thank you for choosing our service." : "Please try again or contact support."}
     
         Best regards,
-        The Nesterlify Team`,
+        The Travelly Team`,
       }),
       Notification.create({
         userId: user?._id,
@@ -152,7 +152,7 @@ const verifyGatePaySignature = (req: Request) => {
   const signature = generateSignature(
     timestamp as string,
     nonce as string,
-    bodyString
+    bodyString,
   );
 
   return receivedSignature === signature;
@@ -162,7 +162,7 @@ const verifyGatePaySignature = (req: Request) => {
 export const gatePayWebhook = async (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
   try {
     logger.info(`GatePay Webhook Notification: ${JSON.stringify(req.body)}`);
@@ -270,7 +270,7 @@ export const gatePayWebhook = async (
           Please try again or contact support.
 
           Best regards,
-          The Nesterlify Team`,
+          The Travelly Team`,
         }),
         Notification.create({
           userId: booking.userId,
@@ -291,7 +291,7 @@ export const gatePayWebhook = async (
 export const checkGatePayStatus = async (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
   try {
     const { orderId } = req.query as unknown as PaymentStatusRequest;
@@ -318,7 +318,7 @@ export const checkGatePayStatus = async (
           "X-GatePay-Signature": signature,
         },
         timeout: 10000,
-      }
+      },
     );
 
     return res.status(200).json({

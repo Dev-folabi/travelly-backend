@@ -19,7 +19,7 @@ dotenv.config();
 export const getNowPaymentCurrencies = async (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
   try {
     const data = await nowpayment.getAvailableCurrencies();
@@ -56,13 +56,13 @@ export const getNowPaymentCurrencies = async (
 export const createOrder = async (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
   try {
     const bookingResult = await processCommonBooking(
       req as customRequest,
       res,
-      "Now Payment"
+      "Now Payment",
     );
 
     if (!bookingResult.success) {
@@ -108,7 +108,7 @@ export const createOrder = async (
         ${response.payment_status === "waiting" ? "Thank you for choosing our service." : "Please try again or contact support."}
     
         Best regards,
-        The Nesterlify Team`,
+        The Travelly Team`,
       }),
       Notification.create({
         userId: user?._id,
@@ -139,11 +139,11 @@ export const createOrder = async (
 export const nowPaymentWebhook = async (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
   try {
     logger.info(
-      `NOWPayments Webhook Notification: ${JSON.stringify(req.body)}`
+      `NOWPayments Webhook Notification: ${JSON.stringify(req.body)}`,
     );
 
     const IPN_SECRET = process.env.NOWPAYMENTS_IPN_SECRET!;
@@ -298,7 +298,7 @@ export const nowPaymentWebhook = async (
 export const getPaymentStatus = async (
   req: Request,
   res: Response,
-  next: NextFunction
+  next: NextFunction,
 ) => {
   try {
     const { paymentId } = req.query;
@@ -311,7 +311,7 @@ export const getPaymentStatus = async (
     }
 
     const paymentStatus = await nowpayment.getPaymentStatus(
-      paymentId as string
+      paymentId as string,
     );
 
     return res.status(200).json({
